@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090811">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Prism Moon — A New Perspective</title>
+
+    <meta name="description" content="Prism Moon: una nueva perspectiva de la tecnología. Descubre nuestras ediciones Lite y Rain.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090811;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --purple: #9870ff;
+            --light-purple: #c5aaff;
+            --dark: #090811;
+            --gray: #aaa6b8;
+        }
+
+        /* NAVBAR */
+
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #d8d4e5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--light-purple);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 100px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    ellipse at 80% 45%,
+                    rgba(112, 70, 190, 0.20),
+                    transparent 45%
+                ),
+                linear-gradient(135deg, #090811, #100c20);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 630px;
+            height: 630px;
+            border: 1px solid rgba(165, 125, 255, 0.15);
+            border-radius: 50%;
+            right: 9%;
+            top: 28%;
+            box-shadow:
+                0 0 100px rgba(125, 75, 255, 0.08),
+                inset 0 0 80px rgba(125, 75, 255, 0.08);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+
+        .tag {
+            color: var(--light-purple);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 45px;
+        }
+
+        h1 {
+            font-size: clamp(48px, 8vw, 88px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 35px;
+        }
+
+        h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 28px;
+            border-radius: 8px;
+            background: var(--purple);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #8055e9;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            background: transparent;
+            border: 1px solid #55466f;
+            margin-left: 12px;
+        }
+
+        .secondary:hover {
+            background: #211832;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* EDITIONS */
+
+        .editions {
+            background: #0d0b17;
+        }
+
+        .edition-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .edition-card {
+            background: linear-gradient(145deg, #191329, #100e19);
+            border: 1px solid #302440;
+            padding: 40px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .edition-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--purple);
+        }
+
+        .edition-card .number {
+            color: var(--purple);
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .edition-card h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .edition-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .edition-card a {
+            color: var(--light-purple);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .edition-card a:hover {
+            color: white;
+        }
+
+        /* ABOUT */
+
+        .about {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 38px;
+            margin-bottom: 25px;
+        }
+
+        .about p {
+            color: var(--gray);
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #07060d;
+            padding: 35px 8%;
+            text-align: center;
+            border-top: 1px solid #211a30;
+        }
+
+        footer p {
+            color: #777184;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: var(--light-purple);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 20px 6%;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 17px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 180px 7% 90px;
+            }
+
+            .hero::before {
+                width: 250px;
+                height: 250px;
+                right: -100px;
+            }
+
+            .edition-container {
+                grid-template-columns: 1fr;
+            }
+
+            .secondary {
+                margin: 12px 0 0;
+            }
+
+            section {
+                padding: 75px 7%;
+            }
+        }
+    
+        .language-switch {
+            color: #c5aaff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 1px solid #55466f;
+            border-radius: 6px;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+        .language-switch:hover {
+            color: #ffffff;
+            border-color: #9870ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="logo">PRISM <span>MOON</span></div>
+
+        <nav>
+             <a href="faq.html">FAQ</a>
+            <a href="#inicio">Inicio</a>
+            <a href="#ediciones">Ediciones</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="https://www.youtube.com/@PrismMoonOficial" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <div class="tag">
+                    A New Perspective on Technology
+                </div>
+
+                <h1>
+                    Discover a<br>
+                    new <span>perspective.</span>
+                </h1>
+
+                <p>
+                    Bienvenido a Prism Moon. Un proyecto tecnológico
+                    que busca ofrecer una experiencia informática
+                    diferente, moderna y original.
+                </p>
+
+                <a href="#ediciones" class="button">
+                    Explorar ediciones
+                </a>
+
+                <a href="#nosotros" class="button secondary">
+                    Conócenos
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- EDITIONS -->
+
+        <section class="editions" id="ediciones">
+
+            <div class="section-title">
+
+                <h2>Explore Prism Moon</h2>
+
+                <p>
+                    Dos ediciones. Dos experiencias.
+                </p>
+
+            </div>
+
+            <div class="edition-container">
+
+                <!-- LITE -->
+
+                <article class="edition-card">
+
+                    <div class="number">
+                        01 / LINUX EDITION
+                    </div>
+
+                    <h3>Prism Moon Lite</h3>
+
+                    <p>
+                        Una edición basada en Ubuntu LTS,
+                        diseñada para ofrecer una experiencia de
+                        escritorio moderna, fluida y sencilla.
+                        Combina la flexibilidad del mundo Linux
+                        con la identidad visual única de Prism Moon.
+                    </p>
+
+                    <a href="lite.html">
+                        Descubrir Lite →
+                    </a>
+
+                </article>
+
+                <!-- RAIN -->
+
+                <article class="edition-card">
+
+                    <div class="number">
+                        02 / WINDOWS EDITION
+                    </div>
+
+                    <h3>Prism Moon Rain</h3>
+
+                    <p>
+                        Una edición basada en Windows 11,
+                        que busca ofrecer una experiencia familiar
+                        con una identidad renovada. Un proyecto
+                        que combina el entorno de Windows con
+                        el estilo y la visión de Prism Moon.
+                    </p>
+
+                    <a href="rain.html">
+                        Descubrir Rain →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section id="nosotros">
+
+            <div class="about">
+
+                <h2>A Different Vision.</h2>
+
+                <p>
+                    Prism Moon nace de una idea: explorar nuevas
+                    posibilidades en el mundo de la tecnología.
+
+                    Nuestro objetivo es desarrollar una identidad
+                    propia y construir experiencias digitales
+                    originales.
+
+                    <br><br>
+
+                    Esto es solo el comienzo.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>PRISM MOON</strong>
+
+            <br>
+
+            A New Perspective on Technology.
+
+            <br><br>
+
+            © 2026 Prism Moon. Proyecto independiente.
+        </p>
+
+    </footer>
+
+</body>
+</html>

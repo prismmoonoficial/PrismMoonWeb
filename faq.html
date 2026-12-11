@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090811">
+
+    <title>FAQ — Prism Moon</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <meta name="description" content="Encuentra respuestas a las preguntas frecuentes sobre Prism Moon, sus ediciones y el proyecto.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090811;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --purple: #9870ff;
+            --light-purple: #c5aaff;
+            --gray: #aaa6b8;
+        }
+
+        /* NAVBAR */
+
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #090811;
+            border-bottom: 1px solid #211a30;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #d8d4e5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--light-purple);
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 65px;
+            background:
+                radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(112, 70, 190, 0.22),
+                    transparent 65%
+                ),
+                #090811;
+        }
+
+        .tag {
+            color: var(--light-purple);
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 70px);
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px 25px 100px;
+        }
+
+        .faq-category {
+            color: var(--light-purple);
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin: 35px 0 18px;
+            text-transform: uppercase;
+        }
+
+        .faq-item {
+            background: linear-gradient(145deg, #191329, #100e19);
+            border: 1px solid #302440;
+            border-radius: 12px;
+            margin-bottom: 13px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--purple);
+        }
+
+        .faq-item summary {
+            padding: 23px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            color: var(--purple);
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+        }
+
+        .faq-answer {
+            padding: 0 25px 23px;
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #07060d;
+            padding: 35px 8%;
+            text-align: center;
+            border-top: 1px solid #211a30;
+        }
+
+        footer p {
+            color: #777184;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: var(--light-purple);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 6%;
+            }
+
+            nav {
+                gap: 17px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 75px 20px 45px;
+            }
+
+            .faq-section {
+                padding-left: 7%;
+                padding-right: 7%;
+            }
+
+            .faq-item summary {
+                padding: 20px;
+            }
+
+            .faq-answer {
+                padding: 0 20px 20px;
+            }
+        }
+    
+        .language-switch {
+            color: #c5aaff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 1px solid #55466f;
+            border-radius: 6px;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+        .language-switch:hover {
+            color: #ffffff;
+            border-color: #9870ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">
+            PRISM <span>MOON</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#ediciones">Ediciones</a>
+            <a href="faq.html" class="active">FAQ</a>
+            <a href="index.html#nosotros">Nosotros</a>
+            <a href="https://www.youtube.com/@PrismMoonOficial"
+               target="_blank"
+               rel="noopener noreferrer">YouTube</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- FAQ HERO -->
+
+        <section class="hero">
+
+            <div class="tag">
+                PRISM MOON SUPPORT
+            </div>
+
+            <h1>
+                Frequently <span>Asked</span><br>
+                Questions.
+            </h1>
+
+            <p>
+                Encuentra respuestas a las preguntas más frecuentes
+                sobre Prism Moon.
+            </p>
+
+        </section>
+
+        <!-- QUESTIONS -->
+
+        <section class="faq-section">
+
+            <div class="faq-category">
+                General
+            </div>
+
+            <details class="faq-item">
+                <summary>¿Qué es Prism Moon?</summary>
+                <div class="faq-answer">
+                    Prism Moon es un proyecto tecnológico que busca
+                    desarrollar experiencias informáticas con una
+                    identidad visual propia y original.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Cuáles son las ediciones de Prism Moon?</summary>
+                <div class="faq-answer">
+                    Prism Moon cuenta con dos ediciones proyectadas:
+                    Prism Moon Lite y Prism Moon Rain.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Prism Moon es un proyecto independiente?</summary>
+                <div class="faq-answer">
+                    Sí. Prism Moon es un proyecto independiente.
+                    No es un producto oficial de Ubuntu ni de Microsoft.
+                </div>
+            </details>
+
+            <div class="faq-category">
+                Prism Moon Lite
+            </div>
+
+            <details class="faq-item">
+                <summary>¿Qué es Prism Moon Lite?</summary>
+                <div class="faq-answer">
+                    Prism Moon Lite es una edición basada en
+                    Ubuntu LTS, con una identidad visual
+                    propia de Prism Moon.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Prism Moon Lite está basado en Linux?</summary>
+                <div class="faq-answer">
+                    Sí. Su base es Ubuntu LTS.
+                </div>
+            </details>
+
+            <div class="faq-category">
+                Prism Moon Rain
+            </div>
+
+            <details class="faq-item">
+                <summary>¿Qué es Prism Moon Rain?</summary>
+                <div class="faq-answer">
+                    Prism Moon Rain es una edición basada en
+                    Windows 11, que busca combinar su entorno
+                    con la identidad visual de Prism Moon.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Prism Moon Rain está basado en Windows?</summary>
+                <div class="faq-answer">
+                    Sí. Su base es Windows 11.
+                </div>
+            </details>
+
+            <div class="faq-category">
+                Desarrollo
+            </div>
+
+            <details class="faq-item">
+                <summary>¿Prism Moon está terminado?</summary>
+                <div class="faq-answer">
+                    Prism Moon es un proyecto en desarrollo.
+                    Sus características y disponibilidad se anunciarán
+                    a medida que avance el proyecto.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Dónde puedo conocer las novedades?</summary>
+                <div class="faq-answer">
+                    Puedes seguir las novedades y avances de
+                    Prism Moon a través de sus canales oficiales.
+                </div>
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>PRISM MOON</strong>
+
+            <br>
+
+            A New Perspective on Technology.
+
+            <br><br>
+
+            © 2026 Prism Moon. Proyecto independiente.
+        </p>
+
+    </footer>
+
+</body>
+</html>

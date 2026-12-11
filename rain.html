@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090811">
+    <title>Prism Moon Rain</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #090811;
+            color: white;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #302440;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span { color: #9870ff; }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #d8d4e5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover { color: #c5aaff; }
+
+        .hero {
+            min-height: 75vh;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(ellipse at 80% 40%,
+                rgba(112,70,190,.25), transparent 50%),
+                #090811;
+        }
+
+        .content { max-width: 750px; }
+
+        .tag {
+            color: #c5aaff;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(50px, 8vw, 85px);
+            margin-bottom: 25px;
+        }
+
+        h1 span { color: #9870ff; }
+
+        .hero p, .info p {
+            color: #aaa6b8;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 28px;
+            border-radius: 8px;
+            background: #9870ff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover { background: #8055e9; }
+
+        .info {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .info h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .info p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        footer {
+            background: #07060d;
+            border-top: 1px solid #211a30;
+            text-align: center;
+            padding: 35px;
+            color: #777184;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer strong { color: #c5aaff; }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero { padding: 85px 7%; }
+        }
+    
+        .language-switch {
+            color: #c5aaff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 1px solid #55466f;
+            border-radius: 6px;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+        .language-switch:hover {
+            color: #ffffff;
+            border-color: #9870ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PRISM <span>MOON</span></div>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#ediciones">Ediciones</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#nosotros">Nosotros</a>>
+        </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="content">
+            <div class="tag">PRISM MOON / WINDOWS EDITION</div>
+
+            <h1>Prism Moon <span>Rain.</span></h1>
+
+            <p>
+                Una nueva perspectiva del entorno Windows.
+                Prism Moon Rain es una edición basada en
+                Windows 11, que busca combinar una experiencia
+                familiar con una identidad visual propia.
+            </p>
+
+            <a href="index.html#ediciones" class="button">
+                Volver a ediciones
+            </a>
+        </div>
+    </section>
+
+    <section class="info">
+        <h2>Built on Windows.</h2>
+
+        <p>
+            Prism Moon Rain utiliza Windows 11 como base.
+            El proyecto busca aportar su propio estilo visual
+            y una identidad diferente al entorno de Windows.
+        </p>
+    </section>
+
+    <section class="info">
+        <h2>A new perspective.</h2>
+
+        <p>
+            Rain forma parte del universo Prism Moon.
+            Su desarrollo busca ofrecer una experiencia
+            tecnológica con personalidad propia.
+            Próximamente compartiremos más novedades.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <strong>PRISM MOON RAIN</strong><br>
+    A New Perspective on Technology.<br><br>
+    © 2026 Prism Moon. Proyecto independiente.
+</footer>
+
+</body>
+</html>
